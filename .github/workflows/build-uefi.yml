@@ -1,0 +1,41 @@
+name: Build R10D UEFI
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  firmware:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential gcc-aarch64-linux-gnu acpica-tools nasm uuid-dev python3 gdisk device-tree-compiler
+      - name: Download fixed board inputs
+        working-directory: EDK2/inputs
+        run: |
+          curl --fail --location --retry 3 \
+            'https://raw.githubusercontent.com/armbian/rkbin/98f106532c684c1741c10d027566bfd3662a4698/rk35/rk3568_ddr_780MHz_v1.10.bin' \
+            --output rk3568_ddr_780MHz_v1.10.bin
+          curl --fail --location --retry 3 \
+            'https://github.com/JasonYANG170/TorderTable-EDK2/releases/download/build-inputs-v1/rk3566-torder-r10d.dtb' \
+            --output rk3566-torder-r10d.dtb
+          sha256sum -c SHA256SUMS
+      - name: Build Shell and WinPE firmware
+        env:
+          EDK2_R10D_JOBS: '4'
+        run: |
+          bash EDK2/build.sh
+          bash EDK2/build-winpe.sh --xhci-only-acpi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: torder-r10d-uefi
+          path: |
+            EDK2/output/*.img
+            EDK2/output/SHA256SUMS
+            EDK2/output/winpe/xhci-only-acpi/*.img
+            EDK2/output/winpe/xhci-only-acpi/SHA256SUMS
+          if-no-files-found: error

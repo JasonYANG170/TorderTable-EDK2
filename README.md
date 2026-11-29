@@ -10,6 +10,12 @@ Torder R10D 平板的 EDK2 UEFI 固件适配，提供 UEFI Shell 和 Windows ARM
 
 ## 构建
 
+### GitHub Actions
+
+手动运行 **Build R10D UEFI**。工作流下载固定的 780 MHz DDR 文件和 `build-inputs-v1` 的 R10D DTB，核验哈希后生成 UEFI Shell 和 WinPE 引导固件。
+
+### 本地构建
+
 在 Linux 或 WSL Ubuntu 中使用 ARM64 交叉工具链。构建脚本基于固定的 quartz64_uefi v2.0 源码。将 `EDK2/inputs/SHA256SUMS` 所列 DDR 文件和 R10D DTB 放到 `EDK2/inputs/`。 [quartz64_uefi v2.0](https://github.com/jaredmcneill/quartz64_uefi/tree/v2.0) · [Armbian 780 MHz DDR 文件](https://github.com/armbian/rkbin/blob/98f106532c684c1741c10d027566bfd3662a4698/rk35/rk3568_ddr_780MHz_v1.10.bin)
 
 ~~~bash
