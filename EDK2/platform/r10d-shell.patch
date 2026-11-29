@@ -1,0 +1,119 @@
+--- a/edk2-rockchip/Platform/Rockchip/Rk356x/Rk356x.fdf
++++ b/edk2-rockchip/Platform/Rockchip/Rk356x/Rk356x.fdf
+@@ -173,8 +173,10 @@
+   INF MdeModulePkg/Core/RuntimeDxe/RuntimeDxe.inf
+   INF MdeModulePkg/Universal/SecurityStubDxe/SecurityStubDxe.inf
+   INF MdeModulePkg/Universal/CapsuleRuntimeDxe/CapsuleRuntimeDxe.inf
++!ifndef $(R10D_SHELL_TEST)
+   INF Platform/Rockchip/Rk356x/Drivers/VarBlockServiceDxe/VarBlockServiceDxe.inf
+   INF MdeModulePkg/Universal/FaultTolerantWriteDxe/FaultTolerantWriteDxe.inf
++!endif
+   INF MdeModulePkg/Universal/Variable/RuntimeDxe/VariableRuntimeDxe.inf
+   INF MdeModulePkg/Universal/MonotonicCounterRuntimeDxe/MonotonicCounterRuntimeDxe.inf
+   INF MdeModulePkg/Universal/ResetSystemRuntimeDxe/ResetSystemRuntimeDxe.inf
+@@ -190,7 +192,9 @@
+   INF MdeModulePkg/Universal/Console/GraphicsConsoleDxe/GraphicsConsoleDxe.inf
+   INF MdeModulePkg/Universal/Console/TerminalDxe/TerminalDxe.inf
+   INF MdeModulePkg/Universal/SerialDxe/SerialDxe.inf
++!ifndef $(R10D_SHELL_TEST)
+   INF Silicon/Rockchip/Rk356x/Drivers/DisplayDxe/DisplayDxe.inf
++!endif
+   INF EmbeddedPkg/Drivers/ConsolePrefDxe/ConsolePrefDxe.inf
+ 
+   INF ArmPkg/Drivers/ArmPciCpuIo2Dxe/ArmPciCpuIo2Dxe.inf
+@@ -215,7 +219,9 @@
+   #
+   # Config
+   #
++!ifndef $(R10D_SHELL_TEST)
+   INF Platform/Rockchip/Rk356x/Drivers/ConfigDxe/ConfigDxe.inf
++!endif
+ 
+   #
+   # UEFI application (Shell Embedded Boot Loader)
+@@ -245,12 +251,16 @@
+   INF MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe.inf
+   INF MdeModulePkg/Bus/Usb/UsbKbDxe/UsbKbDxe.inf
+   INF MdeModulePkg/Bus/Usb/UsbMassStorageDxe/UsbMassStorageDxe.inf
++!ifndef $(R10D_SHELL_TEST)
+   INF Silicon/Rockchip/Rk356x/Drivers/UsbHcdInitDxe/UsbHcd.inf
++!endif
+ 
+   #
+   # PCI Support
+   #
++!ifndef $(R10D_SHELL_TEST)
+   INF MdeModulePkg/Bus/Pci/PciHostBridgeDxe/PciHostBridgeDxe.inf
++!endif
+   INF MdeModulePkg/Bus/Pci/PciBusDxe/PciBusDxe.inf
+   INF EmbeddedPkg/Drivers/NonCoherentIoMmuDxe/NonCoherentIoMmuDxe.inf
+   INF MdeModulePkg/Bus/Pci/NvmExpressDxe/NvmExpressDxe.inf
+@@ -259,14 +269,18 @@
+   # SD
+   #
+   INF EmbeddedPkg/Universal/MmcDxe/MmcDxe.inf
++!ifndef $(R10D_SHELL_TEST)
+   INF Silicon/Rockchip/Rk356x/Drivers/MshcDxe/MshcDxe.inf
++!endif
+ 
+   #
+   # eMMC
+   #
+   INF MdeModulePkg/Bus/Pci/SdMmcPciHcDxe/SdMmcPciHcDxe.inf
+   INF MdeModulePkg/Bus/Sd/EmmcDxe/EmmcDxe.inf
++!ifndef $(R10D_SHELL_TEST)
+   INF Silicon/Rockchip/Rk356x/Drivers/EmmcDxe/EmmcDxe.inf
++!endif
+ 
+   #
+   # AHCI Support
+@@ -276,13 +290,17 @@
+   INF MdeModulePkg/Bus/Ata/AtaBusDxe/AtaBusDxe.inf
+   INF MdeModulePkg/Bus/Scsi/ScsiBusDxe/ScsiBusDxe.inf
+   INF MdeModulePkg/Bus/Scsi/ScsiDiskDxe/ScsiDiskDxe.inf
++!ifndef $(R10D_SHELL_TEST)
+   INF Silicon/Rockchip/Rk356x/Drivers/SataDxe/SataDxe.inf
++!endif
+ 
+   #
+   # Networking stack
+   #
+ !include NetworkPkg/Network.fdf.inc
++!ifndef $(R10D_SHELL_TEST)
+   INF Silicon/Rockchip/Rk356x/Drivers/GmacPlatformDxe/GmacPlatformDxe.inf
++!endif
+   INF Silicon/Synopsys/DesignWare/Drivers/DwcEqosSnpDxe/DwcEqosSnpDxe.inf
+ 
+   #
+@@ -293,7 +311,9 @@
+   #
+   # TS-ADC Support
+   #
++!ifndef $(R10D_SHELL_TEST)
+   INF Silicon/Rockchip/Rk356x/Drivers/TsadcDxe/TsadcDxe.inf
++!endif
+ 
+   #
+   # RAM Disk Support
+--- a/edk2-rockchip/Platform/Rockchip/Rk356x/Rk356x.dsc.inc
++++ b/edk2-rockchip/Platform/Rockchip/Rk356x/Rk356x.dsc.inc
+@@ -458,7 +458,9 @@
+   }
+   MdeModulePkg/Universal/Variable/RuntimeDxe/VariableRuntimeDxe.inf {
+     <LibraryClasses>
++!ifndef $(R10D_SHELL_TEST)
+       NULL|EmbeddedPkg/Library/NvVarStoreFormattedLib/NvVarStoreFormattedLib.inf
++!endif
+       NULL|MdeModulePkg/Library/VarCheckUefiLib/VarCheckUefiLib.inf
+       DebugLib|MdePkg/Library/BaseDebugLibNull/BaseDebugLibNull.inf
+   }
+@@ -550,7 +552,9 @@
+   MdeModulePkg/Universal/Acpi/AcpiTableDxe/AcpiTableDxe.inf
+   MdeModulePkg/Universal/Acpi/BootGraphicsResourceTableDxe/BootGraphicsResourceTableDxe.inf
+   Platform/Rockchip/Rk356x/Drivers/PlatformAcpiDxe/PlatformAcpiDxe.inf
++!ifndef $(R10D_SHELL_TEST)
+   Platform/Rockchip/Rk356x/AcpiTables/$(PLATFORM_NAME).inf
++!endif
+ 
+   #
+   # SMBIOS Support

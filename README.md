@@ -1,0 +1,28 @@
+# TorderTable-EDK2
+
+Torder R10D 平板的 EDK2 UEFI 固件适配，提供 UEFI Shell 和 Windows ARM64 WinPE 引导。
+
+## 设备信息
+
+- 处理器为 Rockchip RK3566，内存为 4 GB LPDDR3。
+- 板级 DDR 初始化使用 780 MHz 配置。
+- 调试串口波特率为 1500000。
+
+## 构建
+
+在 Linux 或 WSL Ubuntu 中使用 ARM64 交叉工具链。构建脚本基于固定的 quartz64_uefi v2.0 源码。将 `EDK2/inputs/SHA256SUMS` 所列 DDR 文件和 R10D DTB 放到 `EDK2/inputs/`。 [quartz64_uefi v2.0](https://github.com/jaredmcneill/quartz64_uefi/tree/v2.0) · [Armbian 780 MHz DDR 文件](https://github.com/armbian/rkbin/blob/98f106532c684c1741c10d027566bfd3662a4698/rk35/rk3568_ddr_780MHz_v1.10.bin)
+
+~~~bash
+bash EDK2/build.sh
+bash EDK2/build-winpe.sh --xhci-only-acpi
+~~~
+
+第一条命令生成 UEFI Shell 固件。第二条生成带 R10D 内屏和 USB 引导适配的 WinPE 固件。构建 ARM64 WinPE 安装介质时需另行准备微软 ADK 和 WinPE 扩展，脚本校验 WinPE 内部版本为 25398。 [Windows ADK](https://learn.microsoft.com/windows-hardware/get-started/adk-install)
+
+## 系统引导
+
+R10D 已进入 UEFI Shell、ARM64 WinPE 命令行和 Windows 11 安装界面。Windows 11 ARM64 专业版的外置盘直启仍停在 `INACCESSIBLE_BOOT_DEVICE`。
+
+~~~bash
+bash EDK2/build-winpe-media.sh /path/to/WinPE/arm64
+~~~
